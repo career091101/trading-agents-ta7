@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "/Users/y_sato/Downloads/curosr/TA7/tools/mcp-playwright/dist/server.js",
+        "--stdio"
+      ]
+    }
+  }
+}

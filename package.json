@@ -1,0 +1,27 @@
+{
+  "name": "claude-usage-notifier",
+  "version": "1.0.0",
+  "description": "Claude Code usage monitoring with notifications",
+  "scripts": {
+    "usage:watch": "tsx hooks/usage-notifier/watcher.ts",
+    "usage:test": "tsx hooks/usage-notifier/watcher.ts --test",
+    "usage:notify-test": "tsx -e \"import { testNotifications } from './hooks/usage-notifier/notifier'; testNotifications()\"",
+    "install:macos": "brew install terminal-notifier || echo 'terminal-notifier not installed, will use osascript'",
+    "postinstall": "node -e \"console.log('✅ Dependencies installed. Run npm run usage:watch to start monitoring.')\""
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "fs-extra": "^11.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/fs-extra": "^11.0.4",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

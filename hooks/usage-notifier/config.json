@@ -1,0 +1,18 @@
+{
+  "thresholds": [50, 70, 90, 100],
+  "pollIntervalMs": 30000,
+  "colors": {
+    "ok": "green",
+    "warn": "yellow",
+    "hot": "red",
+    "max": "red"
+  },
+  "modelWeights": {
+    "opus": 5,
+    "sonnet": 1,
+    "haiku": 0.3,
+    "claude-3-opus": 5,
+    "claude-3-sonnet": 1,
+    "claude-3-haiku": 0.3
+  }
+}

@@ -1,0 +1,40 @@
+name: pre-commit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pre-commit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      # Install Gitleaks using official binary download method
+      # This avoids Go module path issues with the repository migration
+      # Alternative methods if this fails:
+      # 1. Go install: go install github.com/zricethezav/gitleaks/v8@latest
+      # 2. Docker: docker run --rm -v "${PWD}:/path" zricethezav/gitleaks:latest detect --source="/path" -v
+      - name: Install gitleaks
+        run: |
+          GITLEAKS_VERSION="8.28.0"
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar -xz -C /tmp
+          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - uses: pre-commit/action@v3.0.1
+        with:
+          extra_args: --all-files
